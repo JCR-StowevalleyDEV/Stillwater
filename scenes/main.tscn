@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://bvdpm0cldjdqm" path="res://scenes/player.tscn" id="1_o5qli"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_o5qli"]
-size = Vector2(1200, 60)
+size = Vector2(4000, 60)
 
 [node name="Main" type="Node2D" unique_id=1099108968]
 
@@ -18,4 +18,38 @@ shape = SubResource("RectangleShape2D_o5qli")
 
 [node name="GroundVisual" type="Polygon2D" parent="Ground" unique_id=2065455615]
 color = Color(0.20392157, 0.30980393, 0.27450982, 1)
-polygon = PackedVector2Array(-600, -30, 600, -30, 600, 30, -600, 30)
+polygon = PackedVector2Array(-2000, -30, 2000, -30, 2000, 30, -2000, 30)
+
+[node name="Background" type="Node2D" parent="." unique_id=35775660]
+
+[node name="SkyParallax" type="Parallax2D" parent="Background" unique_id=1373268935]
+scroll_scale = Vector2(0.1, 0.1)
+
+[node name="SkyVisual" type="Polygon2D" parent="Background/SkyParallax" unique_id=1687501822]
+z_index = -10
+color = Color(0.44313726, 0.54901963, 0.61960787, 1)
+polygon = PackedVector2Array(-2000, -1000, 2000, -1000, 2000, 1000, -2000, 1000)
+
+[node name="MountainParallax" type="Parallax2D" parent="Background" unique_id=182822679]
+z_index = -9
+scroll_scale = Vector2(0.3, 0.3)
+
+[node name="MountainVisual" type="Polygon2D" parent="Background/MountainParallax" unique_id=2014272262]
+color = Color(0.25882354, 0.3647059, 0.40784314, 1)
+polygon = PackedVector2Array(-2000, 500, -2000, 250, -1200, 50, -600, 200, 0, 0, 800, 180, 2000, 100, 2000, 500)
+
+[node name="LakeParallax" type="Parallax2D" parent="Background" unique_id=637929017]
+z_index = -8
+scroll_scale = Vector2(0.5, 0.5)
+
+[node name="LakeParallax" type="Polygon2D" parent="Background/LakeParallax" unique_id=568282917]
+color = Color(0.21176471, 0.35686275, 0.4392157, 1)
+polygon = PackedVector2Array(-2000, 250, 2000, 250, 2000, 1000, -2000, 1000)
+
+[node name="ForegroundParallax" type="Parallax2D" parent="Background" unique_id=22804505]
+z_index = -7
+scroll_scale = Vector2(0.8, 0.8)
+
+[node name="ForegroundVisual" type="Polygon2D" parent="Background/ForegroundParallax" unique_id=850269946]
+color = Color(0.14901961, 0.24705882, 0.23137255, 1)
+polygon = PackedVector2Array(-2000, 450, 2000, 450, 2000, 1000, -2000, 1000)

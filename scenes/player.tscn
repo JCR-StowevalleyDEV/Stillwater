@@ -14,3 +14,6 @@ polygon = PackedVector2Array(-12, -24, 12, -24, 12, 24, -12, 24)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=336096614]
 shape = SubResource("RectangleShape2D_4flbx")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1090878366]
+position_smoothing_enabled = true
